@@ -38,12 +38,18 @@ html, body, [class*="css"] {
     color: #0f172a !important;
 }
 
+/* Keep header clickable for sidebar controls while hiding toolbar chrome */
 header[data-testid="stHeader"] {
     background-color: transparent !important;
-    color: #0f172a !important;
+    height: 3.5rem !important;
+    z-index: 999990 !important;
+    pointer-events: none !important;
 }
 
-/* Hide Streamlit Cloud toolbar/badges WITHOUT hiding the sidebar open button */
+header[data-testid="stHeader"] * {
+    pointer-events: auto !important;
+}
+
 [data-testid="stToolbar"],
 [data-testid="stActionButton"],
 [data-testid="stStatusWidget"],
@@ -54,42 +60,44 @@ header[data-testid="stHeader"] {
     visibility: hidden !important;
 }
 
-/* Unified Open (>>) & Close (<<) Sidebar buttons — always indigo with white icon */
+/* Open sidebar (>>) & Close sidebar (<<) — unified indigo pill */
 [data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapsedControl"] > div,
-[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapsedControl"] > button,
 [data-testid="stExpandSidebarButton"],
 [data-testid="stExpandSidebarButton"] > button,
 [data-testid="stSidebarCollapseButton"] > button,
 [data-testid="stSidebarHeader"] button,
-[data-testid="stBaseButton-headerNoPadding"],
-button[aria-label="Open sidebar"],
-button[title="Open sidebar"] {
-    display: inline-flex !important;
+[data-testid="stBaseButton-headerNoPadding"] {
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     visibility: visible !important;
     opacity: 1 !important;
+    position: fixed !important;
+    top: 0.75rem !important;
+    left: 0.75rem !important;
+    width: 2.35rem !important;
+    height: 2.35rem !important;
     background-color: #3f51f5 !important;
     border: 1px solid #3f51f5 !important;
     border-radius: 10px !important;
     color: #ffffff !important;
-    box-shadow: 0 2px 8px rgba(63, 81, 245, 0.25) !important;
-    z-index: 999999 !important;
+    box-shadow: 0 2px 8px rgba(63, 81, 245, 0.28) !important;
+    z-index: 1000001 !important;
+}
+
+/* Keep close button (<<) anchored in the sidebar header when open */
+section[data-testid="stSidebar"][aria-expanded="true"] [data-testid="stSidebarCollapseButton"] > button,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] > button {
+    position: static !important;
+    margin-left: auto !important;
 }
 
 [data-testid="stSidebarCollapsedControl"] *,
 [data-testid="stExpandSidebarButton"] *,
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stSidebarCollapseButton"] span,
-[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
-[data-testid="stSidebarHeader"] button svg,
-[data-testid="stSidebarHeader"] button span,
-[data-testid="stBaseButton-headerNoPadding"] svg,
-[data-testid="stBaseButton-headerNoPadding"] span,
-[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"],
-button[aria-label="Open sidebar"] *,
-button[title="Open sidebar"] * {
+[data-testid="stSidebarCollapseButton"] *,
+[data-testid="stSidebarHeader"] button *,
+[data-testid="stBaseButton-headerNoPadding"] * {
     color: #ffffff !important;
     fill: #ffffff !important;
     stroke: #ffffff !important;
@@ -102,8 +110,7 @@ button[title="Open sidebar"] * {
 [data-testid="stExpandSidebarButton"] > button:hover,
 [data-testid="stSidebarCollapseButton"] > button:hover,
 [data-testid="stSidebarHeader"] button:hover,
-[data-testid="stBaseButton-headerNoPadding"]:hover,
-button[aria-label="Open sidebar"]:hover {
+[data-testid="stBaseButton-headerNoPadding"]:hover {
     background-color: #303f9f !important;
     border-color: #303f9f !important;
 }
