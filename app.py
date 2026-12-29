@@ -78,21 +78,45 @@ section[data-testid="stSidebar"] .stButton > button {
     gap: 10px !important;
 }
 
-/* Streamlit sidebar collapse/expand bar button (<<) */
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stSidebarCollapseButton"] svg,
-button[kind="headerNoPadding"] {
-    color: #0f172a !important;
+/* Streamlit sidebar collapse/expand button (<< / >) */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] > button,
+[data-testid="stBaseButton-headerNoPadding"],
+[data-testid="stSidebarHeader"] button {
     background-color: #f4f6fa !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #dbe2ec !important;
     border-radius: 10px !important;
+    color: #0f172a !important;
     opacity: 1 !important;
 }
 
-[data-testid="stSidebarCollapseButton"] button:hover {
-    background-color: #e8ebff !important;
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarCollapseButton"] span,
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stBaseButton-headerNoPadding"] svg,
+[data-testid="stBaseButton-headerNoPadding"] span,
+[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"] {
+    color: #0f172a !important;
+    fill: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] > button:hover,
+[data-testid="stBaseButton-headerNoPadding"]:hover {
+    background-color: #3f51f5 !important;
     border-color: #3f51f5 !important;
-    color: #3f51f5 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] > button:hover svg,
+[data-testid="stSidebarCollapseButton"] > button:hover span,
+[data-testid="stSidebarCollapseButton"] > button:hover [data-testid="stIconMaterial"],
+[data-testid="stBaseButton-headerNoPadding"]:hover svg,
+[data-testid="stBaseButton-headerNoPadding"]:hover span,
+[data-testid="stBaseButton-headerNoPadding"]:hover [data-testid="stIconMaterial"] {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
 
 .main .block-container {
