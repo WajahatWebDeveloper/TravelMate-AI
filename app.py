@@ -58,6 +58,19 @@ section[data-testid="stSidebar"] hr {
     border-color: #eef2f7 !important;
 }
 
+/* Left-align sidebar navigation buttons */
+section[data-testid="stSidebar"] .stButton > button {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding-left: 16px !important;
+    gap: 10px !important;
+}
+
+/* Keep the compact ☰ toggle button centered */
+section[data-testid="stSidebar"] .stButton > button:has(p:only-child) {
+    padding-left: 0 !important;
+}
+
 /* Streamlit sidebar collapse/expand bar button (<<) */
 [data-testid="stSidebarCollapseButton"] button,
 [data-testid="stSidebarCollapseButton"] svg,
@@ -73,11 +86,6 @@ button[kind="headerNoPadding"] {
     background-color: #e8ebff !important;
     border-color: #3f51f5 !important;
     color: #3f51f5 !important;
-}
-
-.tm-fa-icon {
-    margin-right: 8px;
-    font-size: 13px;
 }
 
 .main .block-container {
@@ -130,7 +138,7 @@ div[data-testid="stChatMessage"] li {
     opacity: 1 !important;
 }
 
-/* Primary buttons (active nav tab & + New Chat) — crisp white text */
+/* Primary buttons (active nav tab & + New Chat) */
 button[kind="primary"],
 section[data-testid="stSidebar"] button[kind="primary"],
 button[data-testid="stBaseButton-primary"],
@@ -145,7 +153,6 @@ section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
 button[kind="primary"] p,
 button[kind="primary"] span,
 button[kind="primary"] div,
-button[kind="primary"] i,
 section[data-testid="stSidebar"] button[kind="primary"] p,
 section[data-testid="stSidebar"] button[kind="primary"] span,
 button[data-testid="stBaseButton-primary"] p,
@@ -153,7 +160,7 @@ button[data-testid="stBaseButton-primary"] span {
     color: #ffffff !important;
 }
 
-/* Secondary buttons — dark readable text */
+/* Secondary buttons */
 button[kind="secondary"],
 button[data-testid="stBaseButton-secondary"] {
     background-color: #ffffff !important;
@@ -164,8 +171,7 @@ button[data-testid="stBaseButton-secondary"] {
 }
 
 button[kind="secondary"] p,
-button[data-testid="stBaseButton-secondary"] p,
-button[kind="secondary"] i {
+button[data-testid="stBaseButton-secondary"] p {
     color: #334155 !important;
 }
 
@@ -177,8 +183,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
 }
 
 button[kind="secondary"]:hover p,
-button[data-testid="stBaseButton-secondary"]:hover p,
-button[kind="secondary"]:hover i {
+button[data-testid="stBaseButton-secondary"]:hover p {
     color: #3f51f5 !important;
 }
 
@@ -218,7 +223,7 @@ div[data-testid="stBottom"] > div > div {
 """
 
 
-def _inject_font_awesome() -> None:
+def _inject_font_awesome_and_sidebar_toggle() -> None:
     components.html(
         """
         <script>
@@ -231,43 +236,28 @@ def _inject_font_awesome() -> None:
                 link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
                 doc.head.appendChild(link);
             }
-        })();
-        </script>
-        """,
-        height=0,
-    )
 
-
-def _inject_nav_icons() -> None:
-    components.html(
-        """
-        <script>
-        (function() {
-            const doc = window.parent.document;
-            const map = {
-                "CHAT": "fa-regular fa-comment-dots",
-                "DASHBOARD": "fa-solid fa-table-cells-large",
-                "ITINERARY": "fa-regular fa-square-check",
-                "EXPLORE": "fa-solid fa-globe",
-            };
-            const applyIcons = () => {
-                const sidebar = doc.querySelector('section[data-testid="stSidebar"]');
-                if (!sidebar) return;
-                sidebar.querySelectorAll('button').forEach((btn) => {
-                    if (btn.dataset.tmIconApplied === "1") return;
-                    const p = btn.querySelector('p');
-                    if (!p) return;
-                    const label = p.textContent.trim();
-                    const cls = map[label];
-                    if (!cls) return;
-                    const i = doc.createElement("i");
-                    i.className = `${cls} tm-fa-icon`;
-                    p.prepend(i);
-                    btn.dataset.tmIconApplied = "1";
+            const bindToggle = () => {
+                const btns = doc.querySelectorAll('section[data-testid="stSidebar"] button');
+                btns.forEach((btn) => {
+                    const txt = (btn.innerText || "").trim();
+                    if (txt === "☰" && btn.dataset.tmToggleBound !== "1") {
+                        btn.dataset.tmToggleBound = "1";
+                        btn.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const collapseBtn =
+                                doc.querySelector('[data-testid="stSidebarCollapseButton"] button') ||
+                                doc.querySelector('[data-testid="stSidebarCollapseButton"]') ||
+                                doc.querySelector('button[aria-label="Close sidebar"]') ||
+                                doc.querySelector('button[aria-label="Open sidebar"]');
+                            if (collapseBtn) collapseBtn.click();
+                        }, true);
+                    }
                 });
             };
-            applyIcons();
-            const obs = new MutationObserver(applyIcons);
+            bindToggle();
+            const obs = new MutationObserver(bindToggle);
             obs.observe(doc.body, { childList: true, subtree: true });
         })();
         </script>
@@ -387,16 +377,15 @@ def main() -> None:
     init_memory()
     config = load_config()
     st.markdown(PACERA_CSS, unsafe_allow_html=True)
-    _inject_font_awesome()
+    _inject_font_awesome_and_sidebar_toggle()
     active_tab = render_sidebar(config)
-    _inject_nav_icons()
 
     st.markdown(
         f"""
         <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #eef2f7;margin-bottom:12px;">
             <div style="display:flex;align-items:baseline;gap:10px;">
                 <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-{active_tab.lower()}</span>
-                <span style="font-size:13px;color:#64748b;">TravelMate AI — Your Intelligent Travel Planning Agent</span>
+                <span style="font-size:13px;color:#64748b;">TravelMate AI &mdash; Your Intelligent Travel Planning Agent</span>
             </div>
             <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent <i class="fa-solid fa-arrow-right" style="margin-left:4px;"></i></span>
         </div>
