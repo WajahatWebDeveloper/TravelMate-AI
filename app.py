@@ -6,7 +6,7 @@ from components.chat_interface import render_messages, render_welcome_screen
 from components.sidebar import render_sidebar
 from components.travel_map import render_travel_map
 from config import load_config
-from utils.helpers import extract_map_locations, sanitize_text
+from utils.helpers import extract_map_locations, sanitize_text, strip_location_json_block
 from utils.memory import (
     add_message,
     format_history_for_agent,
@@ -63,16 +63,18 @@ def main() -> None:
                     raw_reply = run_travel_agent(config, clean_prompt, context)
                     reply = sanitize_text(raw_reply)
                     locations = extract_map_locations(reply)
+                    display_reply = strip_location_json_block(reply)
                     if locations:
                         update_travel_context(
                             coordinates=(locations[0]["lat"], locations[0]["lon"]),
                             locations=locations,
                         )
-                    st.markdown(reply)
-                    if locations:
-                        st.markdown("#### Interactive Map")
-                        render_travel_map(locations, key=f"map_{session_id}_{len(messages) + 1}")
+                    st.markdown(display_reply)
                     add_message("assistant", reply, locations=locations)
+                    if locations:
+                        msg_index = len(get_messages()) - 1
+                        st.markdown("#### Interactive Map")
+                        render_travel_map(locations, key=f"map_{session_id}_{msg_index}")
                 except TravelAgentError as exc:
                     error_msg = (
                         f"I encountered an issue while processing your request: {exc}\n\n"
