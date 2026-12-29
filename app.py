@@ -76,7 +76,7 @@ section[data-testid="stSidebar"] .stButton > button:has(p:only-child) {
 [data-testid="stSidebarCollapseButton"] svg,
 button[kind="headerNoPadding"] {
     color: #0f172a !important;
-    background-color: #f4f6fa !important;
+    background-color: #5e3eef !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 10px !important;
     opacity: 1 !important;
