@@ -18,25 +18,17 @@ def render_sidebar(config: AppConfig) -> str:
         st.session_state.active_tab = "Chat"
 
     with st.sidebar:
-        top_left, top_right = st.columns([0.22, 0.78], vertical_alignment="center")
-        with top_left:
-            st.button(
-                "☰",
-                key="sidebar_toggle_btn",
-                help="Toggle sidebar",
-            )
-        with top_right:
-            st.markdown(
-                """
-                <div style="display:flex;align-items:center;gap:8px;padding-left:2px;">
-                    <i class="fa-solid fa-paper-plane" style="color:#3f51f5;font-size:13px;"></i>
-                    <span style="color:#64748b;font-size:14px;">TravelMate</span>
-                    <span style="color:#cbd5e1;font-size:14px;">&gt;</span>
-                    <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            """
+            <div style="display:flex;align-items:center;gap:8px;padding:4px 2px;">
+                <i class="fa-solid fa-paper-plane" style="color:#3f51f5;font-size:13px;"></i>
+                <span style="color:#64748b;font-size:14px;">TravelMate</span>
+                <span style="color:#cbd5e1;font-size:14px;">&gt;</span>
+                <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
         st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
 
