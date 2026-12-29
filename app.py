@@ -55,6 +55,10 @@ header[data-testid="stHeader"] * {
     visibility: hidden !important;
 }
 
+.stMainMenu {
+    display: none !important;
+}
+
 /* Open sidebar (>>) & Close sidebar (<<) — unified indigo pill */
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="stSidebarCollapsedControl"] > button,
