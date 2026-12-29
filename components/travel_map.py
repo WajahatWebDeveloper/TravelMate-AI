@@ -30,8 +30,8 @@ def render_travel_map(locations: list[dict[str, Any]], key: str = "travel_map") 
         lon = float(loc["lon"])
         bounds.append([lat, lon])
 
-        name = str(loc.get("name", "Destination")).replace("<", "&lt;").replace(">", "&gt;")
-        desc = str(loc.get("description", "")).replace("<", "&lt;").replace(">", "&gt;")
+        name = str(loc.get("name", "Destination")).replace("<", "<").replace(">", ">")
+        desc = str(loc.get("description", "")).replace("<", "<").replace(">", ">")
         popup_html = f"<strong>{name}</strong><br>{desc}" if desc else f"<strong>{name}</strong>"
 
         folium.Marker(
