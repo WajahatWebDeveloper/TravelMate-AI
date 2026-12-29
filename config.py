@@ -41,7 +41,7 @@ def load_config() -> AppConfig:
     """Load configuration from environment variables without hardcoding secrets."""
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     tavily_key = os.getenv("TAVILY_API_KEY", "").strip()
-    raw_model = os.getenv("GEMINI_MODEL", "gemini/gemini-2.5-flash").strip()
+    raw_model = os.getenv("GEMINI_MODEL", "gemini/gemini-3.5-flash-lite").strip()
     model = raw_model if "/" in raw_model else f"gemini/{raw_model}"
 
     return AppConfig(
