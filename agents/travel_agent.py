@@ -42,6 +42,7 @@ def create_travel_planner_agent(config: AppConfig) -> Agent:
         ),
         llm=llm,
         tools=tools,
+        max_iter=5,
         verbose=False,
         allow_delegation=False,
     )
