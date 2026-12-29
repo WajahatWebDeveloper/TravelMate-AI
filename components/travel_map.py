@@ -17,17 +17,37 @@ def render_travel_map(locations: list[dict[str, Any]], key: str = "travel_map") 
     avg_lat = sum(float(loc["lat"]) for loc in valid_locations) / len(valid_locations)
     avg_lon = sum(float(loc["lon"]) for loc in valid_locations) / len(valid_locations)
 
-    travel_map = folium.Map(location=[avg_lat, avg_lon], zoom_start=12, control_scale=True)
+    travel_map = folium.Map(
+        location=[avg_lat, avg_lon],
+        zoom_start=12 if len(valid_locations) > 1 else 13,
+        control_scale=True,
+        tiles="OpenStreetMap",
+    )
 
+    bounds: list[list[float]] = []
     for loc in valid_locations:
-        name = str(loc.get("name", "Destination"))
-        desc = str(loc.get("description", ""))
+        lat = float(loc["lat"])
+        lon = float(loc["lon"])
+        bounds.append([lat, lon])
+
+        name = str(loc.get("name", "Destination")).replace("<", "&lt;").replace(">", "&gt;")
+        desc = str(loc.get("description", "")).replace("<", "&lt;").replace(">", "&gt;")
         popup_html = f"<strong>{name}</strong><br>{desc}" if desc else f"<strong>{name}</strong>"
+
         folium.Marker(
-            location=[float(loc["lat"]), float(loc["lon"])],
+            location=[lat, lon],
             popup=folium.Popup(popup_html, max_width=280),
             tooltip=name,
             icon=folium.Icon(color="blue", icon="info-sign"),
         ).add_to(travel_map)
 
-    st_folium(travel_map, width=None, height=400, key=key)
+    if len(bounds) > 1:
+        travel_map.fit_bounds(bounds, padding=(30, 30))
+
+    st_folium(
+        travel_map,
+        use_container_width=True,
+        height=420,
+        returned_objects=[],
+        key=key,
+    )
