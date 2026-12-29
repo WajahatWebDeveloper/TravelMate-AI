@@ -21,7 +21,7 @@ def render_sidebar(config: AppConfig) -> None:
 
         st.markdown(
             """
-            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
                 <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.06em;">
                     <span>⊞</span><span>DASHBOARD</span>
                 </div>
@@ -50,7 +50,7 @@ def render_sidebar(config: AppConfig) -> None:
                 st.rerun()
 
         st.markdown(
-            "<p style='font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;margin:18px 0 8px 4px;'>CHANNELS</p>",
+            "<p style='font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;margin:20px 0 8px 4px;'>CHANNELS</p>",
             unsafe_allow_html=True,
         )
         messages = get_messages()
