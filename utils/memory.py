@@ -82,7 +82,10 @@ def format_history_for_agent(max_turns: int = 8) -> str:
     if ctx.budget:
         context_lines.append(f"- Budget Preference: {ctx.budget}")
 
-    recent = st.session_state.messages[-max_turns:]
+    recent = list(st.session_state.messages[-max_turns:])
+    while recent and recent[-1].get("role") == "assistant":
+        recent.pop()
+
     turn_lines = [f"{m['role'].upper()}: {m['content']}" for m in recent]
 
     parts = []
