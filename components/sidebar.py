@@ -5,10 +5,10 @@ from config import AppConfig
 from utils.memory import clear_memory, get_messages
 
 NAV_ITEMS = [
-    ("Chat", "💬", "CHAT"),
-    ("Dashboard", "⊞", "DASHBOARD"),
-    ("Itinerary", "☑", "ITINERARY"),
-    ("Explore", "🌐", "EXPLORE"),
+    ("Chat", "CHAT"),
+    ("Dashboard", "DASHBOARD"),
+    ("Itinerary", "ITINERARY"),
+    ("Explore", "EXPLORE"),
 ]
 
 
@@ -27,6 +27,7 @@ def render_sidebar(config: AppConfig) -> str:
             st.markdown(
                 """
                 <div style="display:flex;align-items:center;gap:8px;padding-left:2px;">
+                    <i class="fa-solid fa-paper-plane" style="color:#3f51f5;font-size:13px;"></i>
                     <span style="color:#64748b;font-size:14px;">TravelMate</span>
                     <span style="color:#cbd5e1;font-size:14px;">></span>
                     <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
@@ -37,11 +38,11 @@ def render_sidebar(config: AppConfig) -> str:
 
         st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
 
-        for tab_key, icon, label in NAV_ITEMS:
+        for tab_key, label in NAV_ITEMS:
             is_active = st.session_state.active_tab == tab_key
             btn_type = "primary" if is_active else "secondary"
             if st.button(
-                f"{icon}  {label}",
+                label,
                 key=f"nav_{tab_key.lower()}",
                 use_container_width=True,
                 type=btn_type,
@@ -62,7 +63,7 @@ def render_sidebar(config: AppConfig) -> str:
                 st.rerun()
 
         st.markdown(
-            "<p style='font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;margin:20px 0 8px 4px;'>CHANNELS</p>",
+            "<p style='font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;margin:20px 0 8px 4px;'><i class='fa-solid fa-layer-group' style='margin-right:6px;'></i>CHANNELS</p>",
             unsafe_allow_html=True,
         )
         messages = get_messages()
@@ -75,7 +76,7 @@ def render_sidebar(config: AppConfig) -> str:
                 st.markdown(
                     f"""
                     <div style="padding:8px 12px;border-radius:12px;background:#f8fafc;border:1px solid #eef2f7;margin-bottom:6px;font-size:12.5px;color:#334155;">
-                        <span style="color:#3f51f5;font-weight:700;margin-right:6px;">#</span>{label}
+                        <i class="fa-solid fa-hashtag" style="color:#3f51f5;margin-right:6px;font-size:11px;"></i>{label}
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -86,7 +87,9 @@ def render_sidebar(config: AppConfig) -> str:
         st.markdown(
             f"""
             <div style="margin-top:26px;padding:14px 16px;border-radius:16px;background:#f8f9fc;border:1px solid #eef2f7;">
-                <div style="font-size:13px;font-weight:700;color:#0f172a;">API Status</div>
+                <div style="font-size:13px;font-weight:700;color:#0f172a;">
+                    <i class="fa-solid fa-plug" style="color:#3f51f5;margin-right:6px;"></i>API Status
+                </div>
                 <div style="font-size:12px;color:#64748b;margin:4px 0 10px 0;">
                     {ready_count} of 3 services connected
                 </div>
