@@ -17,11 +17,12 @@ from utils.memory import (
 
 st.set_page_config(
     page_title="TravelMate AI — Ai",
-    page_icon="🤖",
+    page_icon="🌍",
     layout="wide",
 )
 
 PACERA_CSS = """
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -207,7 +208,10 @@ def _render_dashboard_tab(config, messages) -> None:
     c3.metric("Mapped Places", len(locations))
     c4.metric("API Ready", "Yes" if config.is_ready else "No")
 
-    st.markdown("#### Active Travel Context")
+    st.markdown(
+        "<h4 style='margin-top:18px;'><i class='fa-solid fa-compass' style='color:#3f51f5;margin-right:8px;'></i>Active Travel Context</h4>",
+        unsafe_allow_html=True,
+    )
 
     def _fmt(val, fallback="Not set yet"):
         if val is None or val == "":
@@ -222,20 +226,22 @@ def _render_dashboard_tab(config, messages) -> None:
     )
 
     items = [
-        ("Destination", _fmt(getattr(ctx, "destination", None) if ctx else None)),
-        ("Duration (Days)", _fmt(getattr(ctx, "duration_days", None) if ctx else None)),
-        ("Budget", _fmt(getattr(ctx, "budget", None) if ctx else None)),
-        ("Last Coordinates", coords_text),
+        ("Destination", "fa-solid fa-location-dot", _fmt(getattr(ctx, "destination", None) if ctx else None)),
+        ("Duration (Days)", "fa-regular fa-calendar", _fmt(getattr(ctx, "duration_days", None) if ctx else None)),
+        ("Budget", "fa-solid fa-wallet", _fmt(getattr(ctx, "budget", None) if ctx else None)),
+        ("Last Coordinates", "fa-solid fa-map-pin", coords_text),
     ]
 
     row1 = st.columns(2)
     row2 = st.columns(2)
-    for col, (label, value) in zip(row1 + row2, items):
+    for col, (label, icon_cls, value) in zip(row1 + row2, items):
         with col:
             st.markdown(
                 f"""
                 <div style="background:#f4f6fa;border:1px solid #e6ebf2;border-radius:14px;padding:14px 16px;margin-bottom:10px;">
-                    <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;">{label}</div>
+                    <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;">
+                        <i class="{icon_cls}" style="color:#3f51f5;margin-right:6px;"></i>{label}
+                    </div>
                     <div style="font-size:15px;font-weight:600;color:#0f172a;margin-top:4px;">{value}</div>
                 </div>
                 """,
@@ -244,7 +250,10 @@ def _render_dashboard_tab(config, messages) -> None:
 
 
 def _render_itinerary_tab(messages) -> None:
-    st.markdown("#### Saved Itineraries & Agent Plans")
+    st.markdown(
+        "<h4><i class='fa-regular fa-square-check' style='color:#3f51f5;margin-right:8px;'></i>Saved Itineraries & Agent Plans</h4>",
+        unsafe_allow_html=True,
+    )
     assistant_msgs = [m for m in messages if m.get("role") == "assistant"]
     if not assistant_msgs:
         st.info("No itineraries generated yet. Switch to **Chat** and ask for a multi-day trip.")
@@ -257,7 +266,10 @@ def _render_itinerary_tab(messages) -> None:
 
 
 def _render_explore_tab() -> str | None:
-    st.markdown("#### Explore Top Cities in Pakistan")
+    st.markdown(
+        "<h4><i class='fa-solid fa-globe' style='color:#3f51f5;margin-right:8px;'></i>Explore Top Cities in Pakistan</h4>",
+        unsafe_allow_html=True,
+    )
     pakistan_cities = [
         ("Karachi", "Plan a 3-day trip to Karachi covering Clifton Beach, Mohatta Palace, Mazar-e-Quaid, and food streets with map coordinates."),
         ("Lahore", "Plan a 3-day cultural trip to Lahore covering Badshahi Mosque, Lahore Fort, Wazir Khan Mosque, and Shalimar Gardens with map coordinates."),
@@ -271,7 +283,10 @@ def _render_explore_tab() -> str | None:
     pk_cols = st.columns(2)
     for idx, (city, prompt) in enumerate(pakistan_cities):
         with pk_cols[idx % 2]:
-            st.markdown(f"**{city}**")
+            st.markdown(
+                f"<strong><i class='fa-solid fa-location-dot' style='color:#3f51f5;margin-right:6px;'></i>{city}</strong>",
+                unsafe_allow_html=True,
+            )
             st.caption(prompt)
             if st.button("Send to Chat", key=f"explore_pk_{idx}", use_container_width=True):
                 st.session_state.active_tab = "Chat"
@@ -280,7 +295,10 @@ def _render_explore_tab() -> str | None:
     ctx = st.session_state.get("travel_context")
     locations = getattr(ctx, "last_locations", []) if ctx else []
     if locations:
-        st.markdown("#### Latest Discovered Map")
+        st.markdown(
+            "<h4><i class='fa-solid fa-map-location-dot' style='color:#3f51f5;margin-right:8px;'></i>Latest Discovered Map</h4>",
+            unsafe_allow_html=True,
+        )
         render_travel_map(locations, key="explore_latest_map")
     return None
 
@@ -298,7 +316,7 @@ def main() -> None:
                 <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-{active_tab.lower()}</span>
                 <span style="font-size:13px;color:#64748b;">TravelMate AI — Your Intelligent Travel Planning Agent</span>
             </div>
-            <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent →</span>
+            <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent <i class="fa-solid fa-arrow-right" style="margin-left:4px;"></i></span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -314,7 +332,7 @@ def main() -> None:
     messages = get_messages()
     session_id = st.session_state.get("session_id", 1)
 
-    chat_input = st.chat_input("Ask TravelMate AI...")
+    chat_input = st.chat_input("Ask Travel Chat...")
     queued_prompt = st.session_state.pop("queued_prompt", None)
     clicked_prompt: str | None = None
 
@@ -348,7 +366,7 @@ def main() -> None:
         with st.chat_message("assistant"):
             status_placeholder = st.empty()
             status_placeholder.markdown(
-                "<div style='color:#334155;font-weight:500;'>TravelPlannerAgent is researching and planning...</div>",
+                "<div style='color:#334155;font-weight:500;'><i class='fa-solid fa-spinner fa-spin' style='margin-right:8px;color:#3f51f5;'></i>TravelPlannerAgent is researching and planning...</div>",
                 unsafe_allow_html=True,
             )
             context = format_history_for_agent()
