@@ -15,8 +15,10 @@ def create_gemini_llm(config: AppConfig) -> LLM:
             "GEMINI_API_KEY is missing. Please add it to your .env file or Streamlit Secrets."
         )
     try:
+        model_name = config.gemini_model.removeprefix("gemini/")
         return LLM(
-            model=config.gemini_model,
+            model=model_name,
+            provider="google",
             api_key=config.gemini_api_key,
         )
     except Exception as exc:
