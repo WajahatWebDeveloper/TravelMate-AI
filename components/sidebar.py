@@ -19,7 +19,6 @@ def render_sidebar(config: AppConfig) -> None:
             unsafe_allow_html=True,
         )
 
-        # Active pill mimicking Pacera "MESSAGE" nav item
         st.markdown(
             """
             <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
@@ -70,7 +69,6 @@ def render_sidebar(config: AppConfig) -> None:
                     unsafe_allow_html=True,
                 )
 
-        # Bottom status card styled like Pacera's "Spring list" progress box
         ready_count = int(config.has_gemini_key) + int(config.has_tavily_key) + 1
         pct = int((ready_count / 3) * 100)
         st.markdown(
