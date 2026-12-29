@@ -1,3 +1,5 @@
+*(Updates default model to `gemini/gemini-3.5-flash-lite` and adds `st.secrets` fallback for Streamlit Cloud.)*
+```python
 """Configuration and environment validation for TravelMate AI."""
 
 from dataclasses import dataclass
@@ -5,6 +7,24 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+def _get_secret(key: str, default: str = "") -> str:
+    """Read key from environment variables, falling back to Streamlit secrets."""
+    value = os.getenv(key)
+    if value is not None and value.strip():
+        return value.strip()
+    try:
+        import streamlit as st
+
+        if key in st.secrets:
+            secret_val = str(st.secrets[key]).strip()
+            if secret_val:
+                os.environ[key] = secret_val
+                return secret_val
+    except Exception:
+        pass
+    return default
 
 
 @dataclass(frozen=True)
@@ -38,10 +58,10 @@ class AppConfig:
 
 
 def load_config() -> AppConfig:
-    """Load configuration from environment variables without hardcoding secrets."""
-    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-    tavily_key = os.getenv("TAVILY_API_KEY", "").strip()
-    raw_model = os.getenv("GEMINI_MODEL", "gemini/gemini-3.5-flash-lite").strip()
+    """Load configuration from env vars or Streamlit secrets without hardcoding secrets."""
+    gemini_key = _get_secret("GEMINI_API_KEY", "")
+    tavily_key = _get_secret("TAVILY_API_KEY", "")
+    raw_model = _get_secret("GEMINI_MODEL", "gemini/gemini-3.5-flash-lite")
     model = raw_model if "/" in raw_model else f"gemini/{raw_model}"
 
     return AppConfig(
