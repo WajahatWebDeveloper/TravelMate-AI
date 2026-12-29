@@ -44,8 +44,7 @@ header[data-testid="stHeader"] {
 }
 
 /* Hide Streamlit Cloud toolbar/badges WITHOUT hiding the sidebar open button */
-[data-testid="stToolbar"],
-[data-testid="stActionButton"],
+
 [data-testid="stStatusWidget"],
 .stAppDeployButton,
 .viewerBadge_container__r5tak,
