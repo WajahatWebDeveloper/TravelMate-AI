@@ -48,7 +48,7 @@ def render_sidebar(config: AppConfig) -> str:
         st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
         col1, col2 = st.columns(2)
         with col1:
-            if st.button("+ New Chat", icon=":material/add:", use_container_width=True, type="primary"):
+            if st.button("New Chat", icon=":material/add:", use_container_width=True, type="primary"):
                 clear_memory()
                 st.session_state.active_tab = "Chat"
                 st.rerun()
