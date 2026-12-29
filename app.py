@@ -314,7 +314,7 @@ def main() -> None:
     messages = get_messages()
     session_id = st.session_state.get("session_id", 1)
 
-    chat_input = st.chat_input("Ask Travel Chat...")
+    chat_input = st.chat_input("Ask TravelMate AI...")
     queued_prompt = st.session_state.pop("queued_prompt", None)
     clicked_prompt: str | None = None
 
