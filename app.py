@@ -44,63 +44,68 @@ header[data-testid="stHeader"] {
 }
 
 /* Hide Streamlit Cloud toolbar/badges WITHOUT hiding the sidebar open button */
-
+[data-testid="stToolbar"],
+[data-testid="stActionButton"],
 [data-testid="stStatusWidget"],
 .stAppDeployButton,
 .viewerBadge_container__r5tak,
 .styles_viewerBadge__1yB5_ {
-    # display: none !important;
-    # visibility: hidden !important;
+    display: none !important;
+    visibility: hidden !important;
 }
 
-/* Keep the Open/Close Sidebar buttons visible & high-contrast */
+/* Unified Open (>>) & Close (<<) Sidebar buttons — always indigo with white icon */
 [data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapsedControl"] > button,
-[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"] > div,
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] > button,
 [data-testid="stSidebarCollapseButton"] > button,
+[data-testid="stSidebarHeader"] button,
 [data-testid="stBaseButton-headerNoPadding"],
-[data-testid="stSidebarHeader"] button {
-    display: flex !important;
+button[aria-label="Open sidebar"],
+button[title="Open sidebar"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background-color: #ffffff !important;
-    border: 1px solid #dbe2ec !important;
+    background-color: #3f51f5 !important;
+    border: 1px solid #3f51f5 !important;
     border-radius: 10px !important;
-    color: #0f172a !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(63, 81, 245, 0.25) !important;
+    z-index: 999999 !important;
 }
 
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] span,
-[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapsedControl"] *,
+[data-testid="stExpandSidebarButton"] *,
 [data-testid="stSidebarCollapseButton"] svg,
 [data-testid="stSidebarCollapseButton"] span,
 [data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarHeader"] button svg,
+[data-testid="stSidebarHeader"] button span,
 [data-testid="stBaseButton-headerNoPadding"] svg,
 [data-testid="stBaseButton-headerNoPadding"] span,
-[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"] {
-    color: #0f172a !important;
-    fill: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
+[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"],
+button[aria-label="Open sidebar"] *,
+button[title="Open sidebar"] * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
 }
 
-[data-testid="stSidebarCollapsedControl"] > button:hover,
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stExpandSidebarButton"] > button:hover,
 [data-testid="stSidebarCollapseButton"] > button:hover,
-[data-testid="stBaseButton-headerNoPadding"]:hover {
-    background-color: #3f51f5 !important;
-    border-color: #3f51f5 !important;
-}
-
-[data-testid="stSidebarCollapsedControl"] > button:hover svg,
-[data-testid="stSidebarCollapsedControl"] > button:hover span,
-[data-testid="stSidebarCollapseButton"] > button:hover svg,
-[data-testid="stSidebarCollapseButton"] > button:hover span,
-[data-testid="stBaseButton-headerNoPadding"]:hover svg,
-[data-testid="stBaseButton-headerNoPadding"]:hover span {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+[data-testid="stSidebarHeader"] button:hover,
+[data-testid="stBaseButton-headerNoPadding"]:hover,
+button[aria-label="Open sidebar"]:hover {
+    background-color: #303f9f !important;
+    border-color: #303f9f !important;
 }
 
 section[data-testid="stSidebar"] {
