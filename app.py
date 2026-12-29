@@ -17,7 +17,7 @@ from utils.memory import (
 
 st.set_page_config(
     page_title="TravelMate AI — Ai",
-    page_icon="🌍",
+    page_icon="🤖",
     layout="wide",
 )
 
@@ -66,6 +66,28 @@ section[data-testid="stSidebar"] hr {
     margin-bottom: 5.5rem;
     max-width: 1120px;
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+/* Dashboard metric cards */
+[data-testid="stMetric"] {
+    background-color: #f8f9fc !important;
+    border: 1px solid #e6ebf2 !important;
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #64748b !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
 }
 
 div[data-testid="stChatMessage"] {
@@ -186,14 +208,39 @@ def _render_dashboard_tab(config, messages) -> None:
     c4.metric("API Ready", "Yes" if config.is_ready else "No")
 
     st.markdown("#### Active Travel Context")
-    st.write(
-        {
-            "destination": getattr(ctx, "destination", None),
-            "duration_days": getattr(ctx, "duration_days", None),
-            "budget": getattr(ctx, "budget", None),
-            "last_coordinates": getattr(ctx, "last_coordinates", None),
-        }
+
+    def _fmt(val, fallback="Not set yet"):
+        if val is None or val == "":
+            return fallback
+        return str(val)
+
+    coords = getattr(ctx, "last_coordinates", None) if ctx else None
+    coords_text = (
+        f"{coords[0]:.4f}, {coords[1]:.4f}"
+        if isinstance(coords, (list, tuple)) and len(coords) == 2
+        else "Not set yet"
     )
+
+    items = [
+        ("Destination", _fmt(getattr(ctx, "destination", None) if ctx else None)),
+        ("Duration (Days)", _fmt(getattr(ctx, "duration_days", None) if ctx else None)),
+        ("Budget", _fmt(getattr(ctx, "budget", None) if ctx else None)),
+        ("Last Coordinates", coords_text),
+    ]
+
+    row1 = st.columns(2)
+    row2 = st.columns(2)
+    for col, (label, value) in zip(row1 + row2, items):
+        with col:
+            st.markdown(
+                f"""
+                <div style="background:#f4f6fa;border:1px solid #e6ebf2;border-radius:14px;padding:14px 16px;margin-bottom:10px;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;">{label}</div>
+                    <div style="font-size:15px;font-weight:600;color:#0f172a;margin-top:4px;">{value}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 
 def _render_itinerary_tab(messages) -> None:
