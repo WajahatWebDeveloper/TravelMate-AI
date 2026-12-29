@@ -39,20 +39,69 @@ html, body, [class*="css"] {
 }
 
 header[data-testid="stHeader"] {
-    background-color: #f8f9fc !important;
+    background-color: transparent !important;
     color: #0f172a !important;
 }
 
-/* Hide Streamlit Cloud header toolbar (Fork, GitHub, ⋮ menu) while preserving sidebar toggle */
+/* Hide Streamlit Cloud toolbar/badges WITHOUT hiding the sidebar open button */
 [data-testid="stToolbar"],
 [data-testid="stActionButton"],
 [data-testid="stStatusWidget"],
 .stAppDeployButton,
 .viewerBadge_container__r5tak,
-.styles_viewerBadge__1yB5_,
-header[data-testid="stHeader"] > div:last-child {
+.styles_viewerBadge__1yB5_ {
     display: none !important;
     visibility: hidden !important;
+}
+
+/* Keep the Open/Close Sidebar buttons visible & high-contrast */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapsedControl"] > button,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] > button,
+[data-testid="stBaseButton-headerNoPadding"],
+[data-testid="stSidebarHeader"] button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #dbe2ec !important;
+    border-radius: 10px !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] span,
+[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarCollapseButton"] span,
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stBaseButton-headerNoPadding"] svg,
+[data-testid="stBaseButton-headerNoPadding"] span,
+[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"] {
+    color: #0f172a !important;
+    fill: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] > button:hover,
+[data-testid="stSidebarCollapseButton"] > button:hover,
+[data-testid="stBaseButton-headerNoPadding"]:hover {
+    background-color: #3f51f5 !important;
+    border-color: #3f51f5 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] > button:hover svg,
+[data-testid="stSidebarCollapsedControl"] > button:hover span,
+[data-testid="stSidebarCollapseButton"] > button:hover svg,
+[data-testid="stSidebarCollapseButton"] > button:hover span,
+[data-testid="stBaseButton-headerNoPadding"]:hover svg,
+[data-testid="stBaseButton-headerNoPadding"]:hover span {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
 
 section[data-testid="stSidebar"] {
@@ -76,47 +125,6 @@ section[data-testid="stSidebar"] .stButton > button {
     text-align: left !important;
     padding-left: 16px !important;
     gap: 10px !important;
-}
-
-/* Streamlit sidebar collapse/expand button (<< / >) */
-[data-testid="stSidebarCollapseButton"],
-[data-testid="stSidebarCollapseButton"] > button,
-[data-testid="stBaseButton-headerNoPadding"],
-[data-testid="stSidebarHeader"] button {
-    background-color: #f4f6fa !important;
-    border: 1px solid #dbe2ec !important;
-    border-radius: 10px !important;
-    color: #0f172a !important;
-    opacity: 1 !important;
-}
-
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stSidebarCollapseButton"] span,
-[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
-[data-testid="stBaseButton-headerNoPadding"] svg,
-[data-testid="stBaseButton-headerNoPadding"] span,
-[data-testid="stBaseButton-headerNoPadding"] [data-testid="stIconMaterial"] {
-    color: #0f172a !important;
-    fill: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
-    opacity: 1 !important;
-}
-
-[data-testid="stSidebarCollapseButton"] > button:hover,
-[data-testid="stBaseButton-headerNoPadding"]:hover {
-    background-color: #3f51f5 !important;
-    border-color: #3f51f5 !important;
-}
-
-[data-testid="stSidebarCollapseButton"] > button:hover svg,
-[data-testid="stSidebarCollapseButton"] > button:hover span,
-[data-testid="stSidebarCollapseButton"] > button:hover [data-testid="stIconMaterial"],
-[data-testid="stBaseButton-headerNoPadding"]:hover svg,
-[data-testid="stBaseButton-headerNoPadding"]:hover span,
-[data-testid="stBaseButton-headerNoPadding"]:hover [data-testid="stIconMaterial"] {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
 }
 
 .main .block-container {
