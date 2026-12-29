@@ -43,6 +43,18 @@ header[data-testid="stHeader"] {
     color: #0f172a !important;
 }
 
+/* Hide Streamlit Cloud header toolbar (Fork, GitHub, ⋮ menu) while preserving sidebar toggle */
+[data-testid="stToolbar"],
+[data-testid="stActionButton"],
+[data-testid="stStatusWidget"],
+.stAppDeployButton,
+.viewerBadge_container__r5tak,
+.styles_viewerBadge__1yB5_,
+header[data-testid="stHeader"] > div:last-child {
+    display: none !important;
+    visibility: hidden !important;
+}
+
 section[data-testid="stSidebar"] {
     background-color: #ffffff !important;
     border-right: 1px solid #eef2f7;
@@ -66,26 +78,21 @@ section[data-testid="stSidebar"] .stButton > button {
     gap: 10px !important;
 }
 
-/* Keep the compact ☰ toggle button centered */
-section[data-testid="stSidebar"] .stButton > button:has(p:only-child) {
-    padding-left: 0 !important;
-}
-
 /* Streamlit sidebar collapse/expand bar button (<<) */
 [data-testid="stSidebarCollapseButton"] button,
 [data-testid="stSidebarCollapseButton"] svg,
 button[kind="headerNoPadding"] {
-    color: white !important;
-    background-color: #5e3eef !important;
+    color: #0f172a !important;
+    background-color: #f4f6fa !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 10px !important;
     opacity: 1 !important;
 }
 
 [data-testid="stSidebarCollapseButton"] button:hover {
-    background-color: #5e3eef !important;
+    background-color: #e8ebff !important;
     border-color: #3f51f5 !important;
-    color: white !important;
+    color: #3f51f5 !important;
 }
 
 .main .block-container {
@@ -223,7 +230,7 @@ div[data-testid="stBottom"] > div > div {
 """
 
 
-def _inject_font_awesome_and_sidebar_toggle() -> None:
+def _inject_font_awesome() -> None:
     components.html(
         """
         <script>
@@ -236,29 +243,6 @@ def _inject_font_awesome_and_sidebar_toggle() -> None:
                 link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
                 doc.head.appendChild(link);
             }
-
-            const bindToggle = () => {
-                const btns = doc.querySelectorAll('section[data-testid="stSidebar"] button');
-                btns.forEach((btn) => {
-                    const txt = (btn.innerText || "").trim();
-                    if (txt === "☰" && btn.dataset.tmToggleBound !== "1") {
-                        btn.dataset.tmToggleBound = "1";
-                        btn.addEventListener("click", (e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            const collapseBtn =
-                                doc.querySelector('[data-testid="stSidebarCollapseButton"] button') ||
-                                doc.querySelector('[data-testid="stSidebarCollapseButton"]') ||
-                                doc.querySelector('button[aria-label="Close sidebar"]') ||
-                                doc.querySelector('button[aria-label="Open sidebar"]');
-                            if (collapseBtn) collapseBtn.click();
-                        }, true);
-                    }
-                });
-            };
-            bindToggle();
-            const obs = new MutationObserver(bindToggle);
-            obs.observe(doc.body, { childList: true, subtree: true });
         })();
         </script>
         """,
@@ -377,7 +361,7 @@ def main() -> None:
     init_memory()
     config = load_config()
     st.markdown(PACERA_CSS, unsafe_allow_html=True)
-    _inject_font_awesome_and_sidebar_toggle()
+    _inject_font_awesome()
     active_tab = render_sidebar(config)
 
     st.markdown(
@@ -385,7 +369,7 @@ def main() -> None:
         <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #eef2f7;margin-bottom:12px;">
             <div style="display:flex;align-items:baseline;gap:10px;">
                 <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-{active_tab.lower()}</span>
-                <span style="font-size:13px;color:#64748b;">TravelMate AI &mdash; Your Intelligent Travel Planning Agent</span>
+                <span style="font-size:13px;color:#64748b;">TravelMate AI — Your Intelligent Travel Planning Agent</span>
             </div>
             <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent <i class="fa-solid fa-arrow-right" style="margin-left:4px;"></i></span>
         </div>
