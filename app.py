@@ -1,4 +1,4 @@
-"""Main entry point for TravelMate AI Streamlit application."""
+"""Main entry point for TravelMate AI Streamlit application (Pacera Inbox UI)."""
 
 import streamlit as st
 from agents.travel_agent import TravelAgentError, run_travel_agent
@@ -16,25 +16,109 @@ from utils.memory import (
 )
 
 st.set_page_config(
-    page_title="TravelMate AI",
+    page_title="TravelMate AI — Inbox",
     page_icon="🌍",
     layout="wide",
 )
+
+PACERA_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.stApp {
+    background-color: #f8f9fc;
+    color: #0f172a;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #ffffff;
+    border-right: 1px solid #eef2f7;
+}
+
+.main .block-container {
+    background-color: #ffffff;
+    border: 1px solid #eef2f7;
+    border-radius: 22px;
+    padding: 1.4rem 1.8rem 2rem 1.8rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.5rem;
+    max-width: 1120px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+/* Pacera-style chat bubbles */
+div[data-testid="stChatMessage"] {
+    background-color: #f4f6fa;
+    border: 1px solid #eef2f7;
+    border-radius: 16px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.65rem;
+}
+
+/* Primary buttons styled in Pacera indigo */
+button[kind="primary"] {
+    background-color: #3f51f5 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+}
+
+button[kind="secondary"] {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    color: #334155 !important;
+    font-weight: 500 !important;
+}
+
+button[kind="secondary"]:hover {
+    border-color: #3f51f5 !important;
+    color: #3f51f5 !important;
+    background-color: #f5f7ff !important;
+}
+
+/* Rounded chat input container */
+div[data-testid="stChatInput"] {
+    background-color: #ffffff;
+    border-radius: 16px;
+}
+
+div[data-testid="stChatInput"] textarea {
+    border-radius: 14px !important;
+}
+</style>
+"""
 
 
 def main() -> None:
     init_memory()
     config = load_config()
+    st.markdown(PACERA_CSS, unsafe_allow_html=True)
     render_sidebar(config)
 
-    st.title("TravelMate AI")
-    st.caption("Your Intelligent Travel Planning Agent")
+    # Top Pacera-style channel header bar
+    st.markdown(
+        """
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #eef2f7;margin-bottom:12px;">
+            <div style="display:flex;align-items:baseline;gap:10px;">
+                <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-planner</span>
+                <span style="font-size:13px;color:#64748b;">TravelMate AI — Your Intelligent Travel Planning Agent</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent →</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     if not config.is_ready:
         missing = ", ".join(config.missing_keys())
         st.warning(
             f"Missing required API key(s): **{missing}**. "
-            "Copy `.env.example` to `.env` and add your keys to enable full agent research."
+            "Add them to `.env` or Streamlit Cloud **Secrets** to enable full agent research."
         )
 
     messages = get_messages()
@@ -46,7 +130,7 @@ def main() -> None:
     else:
         render_messages(messages, session_id=session_id)
 
-    chat_input = st.chat_input("Where would you like to travel next?")
+    chat_input = st.chat_input("Message #travel-planner")
     user_prompt = chat_input or pending_prompt
 
     if user_prompt:
