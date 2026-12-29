@@ -1,4 +1,4 @@
-"""Main entry point for TravelMate AI Streamlit application (Pacera Inbox UI)."""
+"""Main entry point for TravelMate AI Streamlit application (Pacera Ai UI)."""
 
 import streamlit as st
 from agents.travel_agent import TravelAgentError, run_travel_agent
@@ -16,7 +16,7 @@ from utils.memory import (
 )
 
 st.set_page_config(
-    page_title="TravelMate AI — Inbox",
+    page_title="TravelMate AI — Ai",
     page_icon="🌍",
     layout="wide",
 )
@@ -37,13 +37,11 @@ html, body, [class*="css"] {
     color: #0f172a !important;
 }
 
-/* Top header bar */
 header[data-testid="stHeader"] {
     background-color: #f8f9fc !important;
     color: #0f172a !important;
 }
 
-/* Sidebar light theme & readable text */
 section[data-testid="stSidebar"] {
     background-color: #ffffff !important;
     border-right: 1px solid #eef2f7;
@@ -60,7 +58,6 @@ section[data-testid="stSidebar"] hr {
     border-color: #eef2f7 !important;
 }
 
-/* Main white card */
 .main .block-container {
     background-color: #ffffff;
     border: 1px solid #eef2f7;
@@ -72,7 +69,6 @@ section[data-testid="stSidebar"] hr {
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
 }
 
-/* Pacera-style chat bubbles + crisp text contrast */
 div[data-testid="stChatMessage"] {
     background-color: #f4f6fa !important;
     border: 1px solid #e6ebf2 !important;
@@ -91,15 +87,6 @@ div[data-testid="stChatMessage"] li {
     opacity: 1 !important;
 }
 
-/* Spinner text inside chat */
-[data-testid="stSpinner"],
-[data-testid="stSpinner"] > div,
-[data-testid="stSpinner"] span {
-    color: #334155 !important;
-    opacity: 1 !important;
-}
-
-/* Primary buttons */
 button[kind="primary"] {
     background-color: #3f51f5 !important;
     color: #ffffff !important;
@@ -112,7 +99,6 @@ button[kind="primary"] * {
     color: #ffffff !important;
 }
 
-/* Secondary buttons */
 button[kind="secondary"] {
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
@@ -127,7 +113,6 @@ button[kind="secondary"]:hover {
     background-color: #f5f7ff !important;
 }
 
-/* Bottom chat input area (remove dark wrapper) */
 div[data-testid="stBottom"],
 div[data-testid="stBottom"] > div,
 div[data-testid="stBottom"] > div > div {
@@ -164,17 +149,78 @@ div[data-testid="stBottom"] > div > div {
 """
 
 
+def _render_dashboard_tab(config, messages) -> None:
+    ctx = st.session_state.get("travel_context")
+    user_count = sum(1 for m in messages if m.get("role") == "user")
+    ai_count = sum(1 for m in messages if m.get("role") == "assistant")
+    locations = getattr(ctx, "last_locations", []) if ctx else []
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("User Prompts", user_count)
+    c2.metric("Agent Replies", ai_count)
+    c3.metric("Mapped Places", len(locations))
+    c4.metric("API Ready", "Yes" if config.is_ready else "No")
+
+    st.markdown("#### Active Travel Context")
+    st.write(
+        {
+            "destination": getattr(ctx, "destination", None),
+            "duration_days": getattr(ctx, "duration_days", None),
+            "budget": getattr(ctx, "budget", None),
+            "last_coordinates": getattr(ctx, "last_coordinates", None),
+        }
+    )
+
+
+def _render_itinerary_tab(messages) -> None:
+    st.markdown("#### Saved Itineraries & Agent Plans")
+    assistant_msgs = [m for m in messages if m.get("role") == "assistant"]
+    if not assistant_msgs:
+        st.info("No itineraries generated yet. Switch to **Chat** and ask for a multi-day trip.")
+        return
+    for idx, msg in enumerate(reversed(assistant_msgs), start=1):
+        with st.expander(f"Plan #{idx}", expanded=(idx == 1)):
+            st.markdown(strip_location_json_block(msg.get("content", "")))
+            if msg.get("locations"):
+                render_travel_map(msg["locations"], key=f"itinerary_map_{idx}")
+
+
+def _render_explore_tab() -> str | None:
+    st.markdown("#### Explore Destinations & Quick Actions")
+    ideas = [
+        ("Istanbul 5-Day Plan", "Plan a 5-day trip to Istanbul with map coordinates."),
+        ("Dubai Landmarks", "What are the best tourist attractions in Dubai with coordinates?"),
+        ("London Weather", "What's the current weather and 5-day forecast in London?"),
+        ("Malaysia Budget Trip", "Suggest affordable hotels and places to visit in Malaysia."),
+    ]
+    cols = st.columns(2)
+    for idx, (title, prompt) in enumerate(ideas):
+        with cols[idx % 2]:
+            st.markdown(f"**{title}**")
+            st.caption(prompt)
+            if st.button("Send to Chat", key=f"explore_{idx}", use_container_width=True):
+                st.session_state.active_tab = "Chat"
+                return prompt
+
+    ctx = st.session_state.get("travel_context")
+    locations = getattr(ctx, "last_locations", []) if ctx else []
+    if locations:
+        st.markdown("#### Latest Discovered Map")
+        render_travel_map(locations, key="explore_latest_map")
+    return None
+
+
 def main() -> None:
     init_memory()
     config = load_config()
     st.markdown(PACERA_CSS, unsafe_allow_html=True)
-    render_sidebar(config)
+    active_tab = render_sidebar(config)
 
     st.markdown(
-        """
+        f"""
         <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #eef2f7;margin-bottom:12px;">
             <div style="display:flex;align-items:baseline;gap:10px;">
-                <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-planner</span>
+                <span style="font-size:17px;font-weight:700;color:#0f172a;">#travel-{active_tab.lower()}</span>
                 <span style="font-size:13px;color:#64748b;">TravelMate AI — Your Intelligent Travel Planning Agent</span>
             </div>
             <span style="font-size:13px;font-weight:600;color:#3f51f5;">Live Agent →</span>
@@ -193,15 +239,29 @@ def main() -> None:
     messages = get_messages()
     session_id = st.session_state.get("session_id", 1)
 
-    chat_input = st.chat_input("Message #travel-planner")
+    chat_input = st.chat_input("Message #travel-chat")
+    queued_prompt = st.session_state.pop("queued_prompt", None)
     clicked_prompt: str | None = None
 
-    if not messages and not chat_input:
+    if active_tab == "Dashboard":
+        _render_dashboard_tab(config, messages)
+        return
+    if active_tab == "Itinerary":
+        _render_itinerary_tab(messages)
+        return
+    if active_tab == "Explore":
+        explore_prompt = _render_explore_tab()
+        if explore_prompt:
+            st.session_state.queued_prompt = explore_prompt
+            st.rerun()
+        return
+
+    if not messages and not chat_input and not queued_prompt:
         clicked_prompt = render_welcome_screen()
     elif messages:
         render_messages(messages, session_id=session_id)
 
-    user_prompt = chat_input or clicked_prompt
+    user_prompt = chat_input or queued_prompt or clicked_prompt
 
     if user_prompt:
         clean_prompt = sanitize_text(user_prompt)
