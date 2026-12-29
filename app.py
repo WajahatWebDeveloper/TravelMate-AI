@@ -4,6 +4,7 @@ import streamlit as st
 from agents.travel_agent import TravelAgentError, run_travel_agent
 from components.chat_interface import render_messages, render_welcome_screen
 from components.sidebar import render_sidebar
+from components.travel_map import render_travel_map
 from config import load_config
 from utils.helpers import extract_map_locations, sanitize_text
 from utils.memory import (
