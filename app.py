@@ -50,8 +50,8 @@ header[data-testid="stHeader"] {
 .stAppDeployButton,
 .viewerBadge_container__r5tak,
 .styles_viewerBadge__1yB5_ {
-    display: none !important;
-    visibility: hidden !important;
+    # display: none !important;
+    # visibility: hidden !important;
 }
 
 /* Keep the Open/Close Sidebar buttons visible & high-contrast */
