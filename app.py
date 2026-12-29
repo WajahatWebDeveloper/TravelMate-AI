@@ -27,18 +27,42 @@ PACERA_CSS = """
 
 html, body, [class*="css"] {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.stApp {
-    background-color: #f8f9fc;
     color: #0f172a;
 }
 
-section[data-testid="stSidebar"] {
-    background-color: #ffffff;
-    border-right: 1px solid #eef2f7;
+.stApp {
+    background-color: #f8f9fc !important;
+    color: #0f172a !important;
 }
 
+/* Top header bar */
+header[data-testid="stHeader"] {
+    background-color: #f8f9fc !important;
+    color: #0f172a !important;
+}
+
+/* Sidebar light theme & readable text */
+section[data-testid="stSidebar"] {
+    background-color: #ffffff !important;
+    border-right: 1px solid #eef2f7;
+    color: #0f172a !important;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #0f172a;
+}
+
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] li {
+    color: #475569 !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: #eef2f7 !important;
+}
+
+/* Main white card */
 .main .block-container {
     background-color: #ffffff;
     border: 1px solid #eef2f7;
@@ -57,16 +81,23 @@ div[data-testid="stChatMessage"] {
     border-radius: 16px;
     padding: 0.85rem 1.1rem;
     margin-bottom: 0.65rem;
+    color: #0f172a !important;
 }
 
-/* Primary buttons styled in Pacera indigo */
+/* Primary buttons */
 button[kind="primary"] {
     background-color: #3f51f5 !important;
+    color: #ffffff !important;
     border: none !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
 }
 
+button[kind="primary"] * {
+    color: #ffffff !important;
+}
+
+/* Secondary buttons */
 button[kind="secondary"] {
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
@@ -81,14 +112,27 @@ button[kind="secondary"]:hover {
     background-color: #f5f7ff !important;
 }
 
-/* Rounded chat input container */
+/* Bottom chat input area */
+div[data-testid="stBottom"],
+div[data-testid="stBottom"] > div {
+    background-color: #f8f9fc !important;
+}
+
 div[data-testid="stChatInput"] {
-    background-color: #ffffff;
-    border-radius: 16px;
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
 }
 
 div[data-testid="stChatInput"] textarea {
-    border-radius: 14px !important;
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+}
+
+div[data-testid="stChatInput"] button {
+    background-color: #3f51f5 !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
 }
 </style>
 """
