@@ -1,5 +1,3 @@
-*(Updates default model to `gemini/gemini-3.5-flash-lite` and adds `st.secrets` fallback for Streamlit Cloud.)*
-```python
 """Configuration and environment validation for TravelMate AI."""
 
 from dataclasses import dataclass
