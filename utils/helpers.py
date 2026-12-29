@@ -12,6 +12,19 @@ def sanitize_text(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def strip_location_json_block(text: str) -> str:
+    """Remove trailing JSON locations block from Markdown so only the map shows it."""
+    if not text:
+        return ""
+    cleaned = re.sub(
+        r"```json\s*\{[\"']locations[\"']\s*:\s*\[.*?\]\s*\}\s*```",
+        "",
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    return sanitize_text(cleaned)
+
+
 def extract_map_locations(text: str, default_destination: str | None = None) -> list[dict[str, Any]]:
     """Extract structured location markers (name, lat, lon, description) from agent output."""
     if not text:
@@ -20,8 +33,12 @@ def extract_map_locations(text: str, default_destination: str | None = None) -> 
     locations: list[dict[str, Any]] = []
     seen_keys: set[tuple[float, float]] = set()
 
-    # 1. Try JSON block if present
+    # 1. Try JSON block (fenced or unfenced)
     json_blocks = re.findall(r"```json\s*(\{.*?\}|\[.*?\])\s*```", text, flags=re.DOTALL | re.IGNORECASE)
+    if not json_blocks:
+        unfenced = re.findall(r"(\{\s*[\"']locations[\"']\s*:\s*\[.*?\]\s*\})", text, flags=re.DOTALL)
+        json_blocks.extend(unfenced)
+
     for block in json_blocks:
         try:
             parsed = json.loads(block)
