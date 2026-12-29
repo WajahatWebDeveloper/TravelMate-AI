@@ -50,15 +50,15 @@ header[data-testid="stHeader"] * {
     pointer-events: auto !important;
 }
 
-[data-testid="stToolbar"],
-[data-testid="stActionButton"],
-[data-testid="stStatusWidget"],
-.stAppDeployButton,
-.viewerBadge_container__r5tak,
-.styles_viewerBadge__1yB5_ {
-    display: none !important;
-    visibility: hidden !important;
-}
+# [data-testid="stToolbar"],
+# [data-testid="stActionButton"],
+# [data-testid="stStatusWidget"],
+# .stAppDeployButton,
+# .viewerBadge_container__r5tak,
+# .styles_viewerBadge__1yB5_ {
+#     display: none !important;
+#     visibility: hidden !important;
+# }
 
 /* Open sidebar (>>) & Close sidebar (<<) — unified indigo pill */
 [data-testid="stSidebarCollapsedControl"],
