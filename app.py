@@ -75,7 +75,7 @@ section[data-testid="stSidebar"] .stButton > button:has(p:only-child) {
 [data-testid="stSidebarCollapseButton"] button,
 [data-testid="stSidebarCollapseButton"] svg,
 button[kind="headerNoPadding"] {
-    color: #0f172a !important;
+    color: white !important;
     background-color: #5e3eef !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 10px !important;
@@ -83,9 +83,9 @@ button[kind="headerNoPadding"] {
 }
 
 [data-testid="stSidebarCollapseButton"] button:hover {
-    background-color: #e8ebff !important;
+    background-color: #5e3eef !important;
     border-color: #3f51f5 !important;
-    color: #3f51f5 !important;
+    color: white !important;
 }
 
 .main .block-container {
