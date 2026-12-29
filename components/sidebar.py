@@ -5,10 +5,10 @@ from config import AppConfig
 from utils.memory import clear_memory, get_messages
 
 NAV_ITEMS = [
-    ("Chat", "CHAT"),
-    ("Dashboard", "DASHBOARD"),
-    ("Itinerary", "ITINERARY"),
-    ("Explore", "EXPLORE"),
+    ("Chat", ":material/chat:", "CHAT"),
+    ("Dashboard", ":material/grid_view:", "DASHBOARD"),
+    ("Itinerary", ":material/check_box:", "ITINERARY"),
+    ("Explore", ":material/public:", "EXPLORE"),
 ]
 
 
@@ -20,16 +20,18 @@ def render_sidebar(config: AppConfig) -> str:
     with st.sidebar:
         top_left, top_right = st.columns([0.22, 0.78], vertical_alignment="center")
         with top_left:
-            if st.button("☰", key="sidebar_home_toggle", help="Go to Chat"):
-                st.session_state.active_tab = "Chat"
-                st.rerun()
+            st.button(
+                "☰",
+                key="sidebar_toggle_btn",
+                help="Toggle sidebar",
+            )
         with top_right:
             st.markdown(
                 """
                 <div style="display:flex;align-items:center;gap:8px;padding-left:2px;">
                     <i class="fa-solid fa-paper-plane" style="color:#3f51f5;font-size:13px;"></i>
                     <span style="color:#64748b;font-size:14px;">TravelMate</span>
-                    <span style="color:#cbd5e1;font-size:14px;">></span>
+                    <span style="color:#cbd5e1;font-size:14px;">&gt;</span>
                     <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
                 </div>
                 """,
@@ -38,12 +40,13 @@ def render_sidebar(config: AppConfig) -> str:
 
         st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
 
-        for tab_key, label in NAV_ITEMS:
+        for tab_key, icon_name, label in NAV_ITEMS:
             is_active = st.session_state.active_tab == tab_key
             btn_type = "primary" if is_active else "secondary"
             if st.button(
                 label,
                 key=f"nav_{tab_key.lower()}",
+                icon=icon_name,
                 use_container_width=True,
                 type=btn_type,
             ):
@@ -53,12 +56,12 @@ def render_sidebar(config: AppConfig) -> str:
         st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
         col1, col2 = st.columns(2)
         with col1:
-            if st.button("+ New Chat", use_container_width=True, type="primary"):
+            if st.button("+ New Chat", icon=":material/add:", use_container_width=True, type="primary"):
                 clear_memory()
                 st.session_state.active_tab = "Chat"
                 st.rerun()
         with col2:
-            if st.button("Clear", use_container_width=True):
+            if st.button("Clear", icon=":material/delete:", use_container_width=True):
                 clear_memory()
                 st.rerun()
 
@@ -97,8 +100,8 @@ def render_sidebar(config: AppConfig) -> str:
                     <div style="height:100%;width:{pct}%;background:linear-gradient(90deg,#3f51f5,#0ea5e9);border-radius:999px;"></div>
                 </div>
                 <div style="font-size:11px;color:#64748b;margin-top:8px;">
-                    Gemini: {'OK' if config.has_gemini_key else 'Missing'} ·
-                    Tavily: {'OK' if config.has_tavily_key else 'Missing'} ·
+                    Gemini: {'OK' if config.has_gemini_key else 'Missing'} &middot;
+                    Tavily: {'OK' if config.has_tavily_key else 'Missing'} &middot;
                     Weather: OK
                 </div>
             </div>
