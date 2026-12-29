@@ -58,6 +58,28 @@ section[data-testid="stSidebar"] hr {
     border-color: #eef2f7 !important;
 }
 
+/* Streamlit sidebar collapse/expand bar button (<<) */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapseButton"] svg,
+button[kind="headerNoPadding"] {
+    color: #0f172a !important;
+    background-color: #f4f6fa !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background-color: #e8ebff !important;
+    border-color: #3f51f5 !important;
+    color: #3f51f5 !important;
+}
+
+.tm-fa-icon {
+    margin-right: 8px;
+    font-size: 13px;
+}
+
 .main .block-container {
     background-color: #ffffff;
     border: 1px solid #eef2f7;
@@ -108,6 +130,7 @@ div[data-testid="stChatMessage"] li {
     opacity: 1 !important;
 }
 
+/* Primary buttons (active nav tab & + New Chat) — crisp white text */
 button[kind="primary"],
 section[data-testid="stSidebar"] button[kind="primary"],
 button[data-testid="stBaseButton-primary"],
@@ -122,6 +145,7 @@ section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
 button[kind="primary"] p,
 button[kind="primary"] span,
 button[kind="primary"] div,
+button[kind="primary"] i,
 section[data-testid="stSidebar"] button[kind="primary"] p,
 section[data-testid="stSidebar"] button[kind="primary"] span,
 button[data-testid="stBaseButton-primary"] p,
@@ -129,6 +153,7 @@ button[data-testid="stBaseButton-primary"] span {
     color: #ffffff !important;
 }
 
+/* Secondary buttons — dark readable text */
 button[kind="secondary"],
 button[data-testid="stBaseButton-secondary"] {
     background-color: #ffffff !important;
@@ -139,7 +164,8 @@ button[data-testid="stBaseButton-secondary"] {
 }
 
 button[kind="secondary"] p,
-button[data-testid="stBaseButton-secondary"] p {
+button[data-testid="stBaseButton-secondary"] p,
+button[kind="secondary"] i {
     color: #334155 !important;
 }
 
@@ -151,7 +177,8 @@ button[data-testid="stBaseButton-secondary"]:hover {
 }
 
 button[kind="secondary"]:hover p,
-button[data-testid="stBaseButton-secondary"]:hover p {
+button[data-testid="stBaseButton-secondary"]:hover p,
+button[kind="secondary"]:hover i {
     color: #3f51f5 !important;
 }
 
@@ -204,6 +231,44 @@ def _inject_font_awesome() -> None:
                 link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
                 doc.head.appendChild(link);
             }
+        })();
+        </script>
+        """,
+        height=0,
+    )
+
+
+def _inject_nav_icons() -> None:
+    components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            const map = {
+                "CHAT": "fa-regular fa-comment-dots",
+                "DASHBOARD": "fa-solid fa-table-cells-large",
+                "ITINERARY": "fa-regular fa-square-check",
+                "EXPLORE": "fa-solid fa-globe",
+            };
+            const applyIcons = () => {
+                const sidebar = doc.querySelector('section[data-testid="stSidebar"]');
+                if (!sidebar) return;
+                sidebar.querySelectorAll('button').forEach((btn) => {
+                    if (btn.dataset.tmIconApplied === "1") return;
+                    const p = btn.querySelector('p');
+                    if (!p) return;
+                    const label = p.textContent.trim();
+                    const cls = map[label];
+                    if (!cls) return;
+                    const i = doc.createElement("i");
+                    i.className = `${cls} tm-fa-icon`;
+                    p.prepend(i);
+                    btn.dataset.tmIconApplied = "1";
+                });
+            };
+            applyIcons();
+            const obs = new MutationObserver(applyIcons);
+            obs.observe(doc.body, { childList: true, subtree: true });
         })();
         </script>
         """,
@@ -324,6 +389,7 @@ def main() -> None:
     st.markdown(PACERA_CSS, unsafe_allow_html=True)
     _inject_font_awesome()
     active_tab = render_sidebar(config)
+    _inject_nav_icons()
 
     st.markdown(
         f"""
