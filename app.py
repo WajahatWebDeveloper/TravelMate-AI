@@ -49,7 +49,6 @@ section[data-testid="stSidebar"] {
 }
 
 section[data-testid="stSidebar"] .stCaption,
-section[data-testid="stSidebar"] p,
 section[data-testid="stSidebar"] li {
     color: #475569 !important;
 }
@@ -87,7 +86,11 @@ div[data-testid="stChatMessage"] li {
     opacity: 1 !important;
 }
 
-button[kind="primary"] {
+/* Primary buttons (active nav tab & + New Chat) — crisp white text */
+button[kind="primary"],
+section[data-testid="stSidebar"] button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
     background-color: #3f51f5 !important;
     color: #ffffff !important;
     border: none !important;
@@ -95,11 +98,21 @@ button[kind="primary"] {
     font-weight: 600 !important;
 }
 
-button[kind="primary"] * {
+button[kind="primary"] p,
+button[kind="primary"] span,
+button[kind="primary"] div,
+section[data-testid="stSidebar"] button[kind="primary"] p,
+section[data-testid="stSidebar"] button[kind="primary"] span,
+button[data-testid="stBaseButton-primary"] p,
+button[data-testid="stBaseButton-primary"] span,
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] p,
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] span {
     color: #ffffff !important;
 }
 
-button[kind="secondary"] {
+/* Secondary buttons — dark readable text */
+button[kind="secondary"],
+button[data-testid="stBaseButton-secondary"] {
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 12px !important;
@@ -107,10 +120,21 @@ button[kind="secondary"] {
     font-weight: 500 !important;
 }
 
-button[kind="secondary"]:hover {
+button[kind="secondary"] p,
+button[data-testid="stBaseButton-secondary"] p {
+    color: #334155 !important;
+}
+
+button[kind="secondary"]:hover,
+button[data-testid="stBaseButton-secondary"]:hover {
     border-color: #3f51f5 !important;
     color: #3f51f5 !important;
     background-color: #f5f7ff !important;
+}
+
+button[kind="secondary"]:hover p,
+button[data-testid="stBaseButton-secondary"]:hover p {
+    color: #3f51f5 !important;
 }
 
 div[data-testid="stBottom"],
@@ -186,7 +210,28 @@ def _render_itinerary_tab(messages) -> None:
 
 
 def _render_explore_tab() -> str | None:
-    st.markdown("#### Explore Destinations & Quick Actions")
+    st.markdown("#### Explore Top Cities in Pakistan")
+    pakistan_cities = [
+        ("Karachi", "Plan a 3-day trip to Karachi covering Clifton Beach, Mohatta Palace, Mazar-e-Quaid, and food streets with map coordinates."),
+        ("Lahore", "Plan a 3-day cultural trip to Lahore covering Badshahi Mosque, Lahore Fort, Wazir Khan Mosque, and Shalimar Gardens with map coordinates."),
+        ("Islamabad", "Plan a 3-day trip to Islamabad covering Faisal Mosque, Margalla Hills, Daman-e-Koh, and Rawal Lake with map coordinates."),
+        ("Hunza Valley", "Plan a 5-day trip to Hunza Valley covering Karimabad, Baltit Fort, Attabad Lake, and Passu Cones with map coordinates."),
+        ("Skardu", "Plan a 5-day trip to Skardu covering Shangrila Resort, Deosai Plains, Shigar Fort, and Satpara Lake with map coordinates."),
+        ("Swat Valley", "Plan a 4-day trip to Swat Valley covering Kalam, Malam Jabba, Bahrain, and Mahodand Lake with map coordinates."),
+        ("Murree", "Plan a 2-day weekend trip to Murree covering Mall Road, Patriata Chairlift, Pindi Point, and Bhurban with map coordinates."),
+        ("Multan", "Plan a 2-day heritage trip to Multan covering Shah Rukn-e-Alam Shrine, Ghanta Ghar, and Hussain Agahi Bazaar with map coordinates."),
+    ]
+    pk_cols = st.columns(2)
+    for idx, (city, prompt) in enumerate(pakistan_cities):
+        with pk_cols[idx % 2]:
+            st.markdown(f"**{city}**")
+            st.caption(prompt)
+            if st.button("Send to Chat", key=f"explore_pk_{idx}", use_container_width=True):
+                st.session_state.active_tab = "Chat"
+                return prompt
+
+    st.divider()
+    st.markdown("#### International Destinations & Quick Actions")
     ideas = [
         ("Istanbul 5-Day Plan", "Plan a 5-day trip to Istanbul with map coordinates."),
         ("Dubai Landmarks", "What are the best tourist attractions in Dubai with coordinates?"),
