@@ -1,5 +1,3 @@
-*(Removes hardcoded `temperature=0.4` so Gemini 3's default works cleanly with tool calling.)*
-```python
 """Gemini LLM initialization service for CrewAI."""
 
 from crewai import LLM
