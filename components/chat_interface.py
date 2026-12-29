@@ -3,6 +3,7 @@
 from typing import Any
 import streamlit as st
 from components.travel_map import render_travel_map
+from utils.helpers import strip_location_json_block
 
 SUGGESTED_PROMPTS = [
     "Plan my next vacation",
@@ -34,7 +35,8 @@ def render_messages(messages: list[dict[str, Any]], session_id: int) -> None:
         locations = msg.get("locations", [])
 
         with st.chat_message(role):
-            st.markdown(content)
+            display_text = strip_location_json_block(content) if role == "assistant" else content
+            st.markdown(display_text)
             if role == "assistant" and locations:
                 st.markdown("#### Interactive Map")
                 render_travel_map(locations, key=f"map_{session_id}_{idx}")
