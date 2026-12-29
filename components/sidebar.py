@@ -1,11 +1,22 @@
-"""Sidebar component styled after the Pacera Inbox layout."""
+"""Sidebar component styled after the Pacera Inbox layout with interactive tabs."""
 
 import streamlit as st
 from config import AppConfig
 from utils.memory import clear_memory, get_messages
 
+NAV_ITEMS = [
+    ("Chat", "💬", "CHAT"),
+    ("Dashboard", "⊞", "DASHBOARD"),
+    ("Itinerary", "☑", "ITINERARY"),
+    ("Explore", "🌐", "EXPLORE"),
+]
 
-def render_sidebar(config: AppConfig) -> None:
+
+def render_sidebar(config: AppConfig) -> str:
+    """Render the sidebar and return the active navigation tab."""
+    if "active_tab" not in st.session_state:
+        st.session_state.active_tab = "Chat"
+
     with st.sidebar:
         st.markdown(
             """
@@ -13,36 +24,25 @@ def render_sidebar(config: AppConfig) -> None:
                 <span style="font-size:20px;">☰</span>
                 <span style="color:#64748b;font-size:14px;">TravelMate</span>
                 <span style="color:#cbd5e1;font-size:14px;">></span>
-                <span style="color:#0f172a;font-size:14px;font-weight:600;">Inbox</span>
+                <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        st.markdown(
-            """
-            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.06em;">
-                    <span>⊞</span><span>DASHBOARD</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#e8ebff;color:#3f51f5;font-size:12px;font-weight:700;letter-spacing:0.06em;">
-                    <span>💬</span><span>MESSAGE</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.06em;">
-                    <span>☑</span><span>ITINERARY</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.06em;">
-                    <span>🌐</span><span>EXPLORE</span>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        for tab_key, icon, label in NAV_ITEMS:
+            is_active = st.session_state.active_tab == tab_key
+            btn_type = "primary" if is_active else "secondary"
+            if st.button(f"{icon}  {label}", key=f"nav_{tab_key.lower()}", use_container_width=True, type=btn_type):
+                st.session_state.active_tab = tab_key
+                st.rerun()
 
+        st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
         col1, col2 = st.columns(2)
         with col1:
             if st.button("+ New Chat", use_container_width=True, type="primary"):
                 clear_memory()
+                st.session_state.active_tab = "Chat"
                 st.rerun()
         with col2:
             if st.button("Clear", use_container_width=True):
@@ -90,3 +90,5 @@ def render_sidebar(config: AppConfig) -> None:
             """,
             unsafe_allow_html=True,
         )
+
+    return st.session_state.active_tab
