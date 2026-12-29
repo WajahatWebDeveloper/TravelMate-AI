@@ -1,4 +1,4 @@
-"""Sidebar component styled after the Pacera Inbox layout with interactive tabs."""
+"""Sidebar component styled after the Pacera Ai layout with interactive tabs."""
 
 import streamlit as st
 from config import AppConfig
@@ -18,22 +18,34 @@ def render_sidebar(config: AppConfig) -> str:
         st.session_state.active_tab = "Chat"
 
     with st.sidebar:
-        st.markdown(
-            """
-            <div style="display:flex;align-items:center;gap:10px;padding:6px 4px 18px 4px;">
-                <span style="font-size:20px;">☰</span>
-                <span style="color:#64748b;font-size:14px;">TravelMate</span>
-                <span style="color:#cbd5e1;font-size:14px;">></span>
-                <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        top_left, top_right = st.columns([0.22, 0.78], vertical_alignment="center")
+        with top_left:
+            if st.button("☰", key="sidebar_home_toggle", help="Go to Chat"):
+                st.session_state.active_tab = "Chat"
+                st.rerun()
+        with top_right:
+            st.markdown(
+                """
+                <div style="display:flex;align-items:center;gap:8px;padding-left:2px;">
+                    <span style="color:#64748b;font-size:14px;">TravelMate</span>
+                    <span style="color:#cbd5e1;font-size:14px;">></span>
+                    <span style="color:#0f172a;font-size:14px;font-weight:600;">Ai</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
 
         for tab_key, icon, label in NAV_ITEMS:
             is_active = st.session_state.active_tab == tab_key
             btn_type = "primary" if is_active else "secondary"
-            if st.button(f"{icon}  {label}", key=f"nav_{tab_key.lower()}", use_container_width=True, type=btn_type):
+            if st.button(
+                f"{icon}  {label}",
+                key=f"nav_{tab_key.lower()}",
+                use_container_width=True,
+                type=btn_type,
+            ):
                 st.session_state.active_tab = tab_key
                 st.rerun()
 
