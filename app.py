@@ -1,6 +1,7 @@
 """Main entry point for TravelMate AI Streamlit application (Pacera Ai UI)."""
 
 import streamlit as st
+import streamlit.components.v1 as components
 from agents.travel_agent import TravelAgentError, run_travel_agent
 from components.chat_interface import render_messages, render_welcome_screen
 from components.sidebar import render_sidebar
@@ -22,7 +23,6 @@ st.set_page_config(
 )
 
 PACERA_CSS = """
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -69,7 +69,6 @@ section[data-testid="stSidebar"] hr {
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
 }
 
-/* Dashboard metric cards */
 [data-testid="stMetric"] {
     background-color: #f8f9fc !important;
     border: 1px solid #e6ebf2 !important;
@@ -109,7 +108,6 @@ div[data-testid="stChatMessage"] li {
     opacity: 1 !important;
 }
 
-/* Primary buttons (active nav tab & + New Chat) — crisp white text */
 button[kind="primary"],
 section[data-testid="stSidebar"] button[kind="primary"],
 button[data-testid="stBaseButton-primary"],
@@ -127,13 +125,10 @@ button[kind="primary"] div,
 section[data-testid="stSidebar"] button[kind="primary"] p,
 section[data-testid="stSidebar"] button[kind="primary"] span,
 button[data-testid="stBaseButton-primary"] p,
-button[data-testid="stBaseButton-primary"] span,
-section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] p,
-section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] span {
+button[data-testid="stBaseButton-primary"] span {
     color: #ffffff !important;
 }
 
-/* Secondary buttons — dark readable text */
 button[kind="secondary"],
 button[data-testid="stBaseButton-secondary"] {
     background-color: #ffffff !important;
@@ -194,6 +189,26 @@ div[data-testid="stBottom"] > div > div {
 }
 </style>
 """
+
+
+def _inject_font_awesome() -> None:
+    components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            if (!doc.getElementById("fa-6-cdn")) {
+                const link = doc.createElement("link");
+                link.id = "fa-6-cdn";
+                link.rel = "stylesheet";
+                link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
+                doc.head.appendChild(link);
+            }
+        })();
+        </script>
+        """,
+        height=0,
+    )
 
 
 def _render_dashboard_tab(config, messages) -> None:
@@ -307,6 +322,7 @@ def main() -> None:
     init_memory()
     config = load_config()
     st.markdown(PACERA_CSS, unsafe_allow_html=True)
+    _inject_font_awesome()
     active_tab = render_sidebar(config)
 
     st.markdown(
