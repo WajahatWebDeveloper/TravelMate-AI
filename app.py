@@ -230,23 +230,6 @@ def _render_explore_tab() -> str | None:
                 st.session_state.active_tab = "Chat"
                 return prompt
 
-    st.divider()
-    st.markdown("#### International Destinations & Quick Actions")
-    ideas = [
-        ("Istanbul 5-Day Plan", "Plan a 5-day trip to Istanbul with map coordinates."),
-        ("Dubai Landmarks", "What are the best tourist attractions in Dubai with coordinates?"),
-        ("London Weather", "What's the current weather and 5-day forecast in London?"),
-        ("Malaysia Budget Trip", "Suggest affordable hotels and places to visit in Malaysia."),
-    ]
-    cols = st.columns(2)
-    for idx, (title, prompt) in enumerate(ideas):
-        with cols[idx % 2]:
-            st.markdown(f"**{title}**")
-            st.caption(prompt)
-            if st.button("Send to Chat", key=f"explore_{idx}", use_container_width=True):
-                st.session_state.active_tab = "Chat"
-                return prompt
-
     ctx = st.session_state.get("travel_context")
     locations = getattr(ctx, "last_locations", []) if ctx else []
     if locations:
