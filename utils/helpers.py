@@ -18,7 +18,6 @@ def _extract_location_json_spans(text: str) -> list[tuple[int, int, dict[str, An
     if not text:
         return spans
 
-    # 1. Check fenced ```json ... ``` blocks first
     fence_pattern = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", flags=re.DOTALL | re.IGNORECASE)
     for match in fence_pattern.finditer(text):
         raw_obj = match.group(1)
@@ -32,7 +31,6 @@ def _extract_location_json_spans(text: str) -> list[tuple[int, int, dict[str, An
     if spans:
         return spans
 
-    # 2. Fallback: scan for unfenced {"locations": [...]} objects with balanced braces
     key_pattern = re.compile(r'\{\s*["\']locations["\']\s*:')
     for match in key_pattern.finditer(text):
         start = match.start()
@@ -120,7 +118,6 @@ def extract_map_locations(text: str, default_destination: str | None = None) -> 
     if locations:
         return locations
 
-    # Fallback regex for coordinate pairs like "Hagia Sophia (41.0086, 28.9802)"
     coord_pattern = re.compile(
         r"([A-Za-z0-9 '&\-]{3,60})\s*[\(\[]\s*(-?\d{1,2}\.\d{2,6})\s*,\s*(-?\d{1,3}\.\d{2,6})\s*[\)\]]"
     )
